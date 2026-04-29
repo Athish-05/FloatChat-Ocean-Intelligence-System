@@ -1,10 +1,10 @@
-# 🌊 FloatChat — Ocean Intelligence Assistant
+# FloatChat — Ocean Intelligence Assistant
 
 An AI-powered chat system for querying real-time oceanographic data from the **Arabian Sea** and **Bay of Bengal**, combining SQL retrieval, semantic vector search, and ML-based forecasting with conformal prediction intervals.
 
 ---
 
-## 🧠 What It Does
+##  What It Does
 
 FloatChat answers natural language questions about ocean conditions and marine species by intelligently routing each query across three data pipelines:
 
@@ -17,7 +17,7 @@ FloatChat answers natural language questions about ocean conditions and marine s
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ```
 FloatChat/
@@ -43,7 +43,7 @@ FloatChat/
 
 ---
 
-## ⚙️ Core Components
+##  Core Components
 
 ### 1. Hybrid Query Engine (`ocean_engine.py`)
 - **LLM Router**: Uses Groq (LLaMA-based) to classify each query into SQL, Vector, Hybrid, or Prediction routes
@@ -70,7 +70,7 @@ Auto-selects the best chart type based on query semantics and data structure:
 
 ---
 
-## 🗃️ Data Sources
+##  Data Sources
 
 - **Oceanographic data**: [Argo Float Programme](https://argo.ucsd.edu/) — autonomous profiling floats measuring temperature, salinity, dissolved oxygen, and chlorophyll-a
 - **Marine biology knowledge base**: Custom chunked corpus on 12 commercially important species (hilsa, yellowfin tuna, sardine, mackerel, squid, lobster, etc.) across feeding, spawning, habitat, fishery, and lifecycle topics
@@ -78,7 +78,7 @@ Auto-selects the best chart type based on query semantics and data structure:
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 - Python 3.11+
@@ -129,7 +129,7 @@ Models are saved to `data/models/` as `.pkl` files (one base model + one conform
 
 ---
 
-## 📊 Example Queries
+##  Example Queries
 
 ```
 Plot the temperature in each depth zone of Arabian Sea in June 2023
@@ -143,7 +143,7 @@ Is the current salinity in the Arabian Sea suitable for tiger prawns?
 
 ---
 
-## 🔬 Tech Stack
+##  Tech Stack
 
 | Component | Technology |
 |---|---|
@@ -159,7 +159,7 @@ Is the current salinity in the Arabian Sea suitable for tiger prawns?
 
 ---
 
-## 📁 Model Artefacts
+##  Model Artefacts
 
 Each trained conformal bundle (`data/models/<region>_<depth>_<variable>_conformal.pkl`) contains:
 
@@ -179,7 +179,7 @@ Each trained conformal bundle (`data/models/<region>_<depth>_<variable>_conforma
 
 ---
 
-## ⚠️ Notes
+##  Notes
 
 - `.env` is excluded from this repository. You must supply your own API keys.
 - The `venv/` directory and compiled `.pyc` files are excluded via `.gitignore`.
@@ -188,6 +188,6 @@ Each trained conformal bundle (`data/models/<region>_<depth>_<variable>_conforma
 
 ---
 
-## 📄 Licence
+##  Licence
 
 MIT
