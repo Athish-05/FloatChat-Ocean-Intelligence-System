@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FloatChat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.26.0/plotly.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="chat-page">
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <a href="index.html" class="sidebar-brand">FloatChat</a>
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Collapse">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-tab active" id="tab-chat" data-tab="chat">
+        <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="nav-label">Chat</span>
+      </button>
+      <button class="nav-tab" id="tab-map" data-tab="map">
+        <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="nav-label">Ocean Map</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Regions</div>
+      <button class="region-btn" data-region="Arabian Sea"><span class="region-dot" style="background:#0EA5E9"></span>Arabian Sea</button>
+      <button class="region-btn" data-region="Bay of Bengal"><span class="region-dot" style="background:#10B981"></span>Bay of Bengal</button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Explore</div>
+      <button class="topic-chip" data-q="What is the average surface temperature in the Arabian Sea?">Temperature</button>
+      <button class="topic-chip" data-q="Where should I fish for yellowfin tuna in June?">Fishing zones</button>
+      <button class="topic-chip" data-q="What will the Bay of Bengal surface temperature be in September 2026?">Forecasts</button>
+      <button class="topic-chip" data-q="How does upwelling affect fish aggregation in the Arabian Sea?">Oceanography</button>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button class="clear-btn" id="clear-chat-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><polyline points="3 6 5 6 21 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 6l-1 14H6L5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="nav-label">Clear Chat</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <div class="panel" id="panel-chat">
+      <div class="chat-thread" id="chat-thread" aria-live="polite"></div>
+
+      <div class="suggestions-wrap" id="suggestions-wrap">
+        <div class="suggestions-grid" id="suggestions-grid"></div>
+      </div>
+
+      <div class="input-dock">
+        <div class="input-bar">
+          <textarea id="chat-input" class="chat-input" placeholder="Ask about ocean data, marine species, or future forecasts..." rows="1" autocomplete="off"></textarea>
+          <button id="send-btn" class="send-btn" aria-label="Send">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="panel-map">
+      <div class="map-header">
+        <div class="map-title-block">
+          <h2 class="map-title">Ocean Conditions</h2>
+          <span class="map-subtitle" id="map-date-label">Latest Argo float data</span>
+        </div>
+        <div class="map-controls">
+          <button class="var-btn active" data-var="Temperature">Temperature</button>
+          <button class="var-btn" data-var="Salinity">Salinity</button>
+          <button class="var-btn" data-var="Oxygen">Oxygen</button>
+          <button class="var-btn" data-var="Chlorophyll">Chlorophyll</button>
+        </div>
+      </div>
+
+      <div class="map-summary-bar">
+        <div class="map-summary-card">
+          <span class="map-summary-label">Active Layer</span>
+          <strong class="map-summary-value" id="map-active-layer">Real Float Positions</strong>
+          <span class="map-summary-meta" id="map-active-caption">Recent Argo profiles from NOAA/OSMC with local aggregate values on hover</span>
+        </div>
+        <div class="map-summary-card">
+          <span class="map-summary-label">Latest Snapshot</span>
+          <strong class="map-summary-value" id="map-latest-window">Awaiting data</strong>
+          <span class="map-summary-meta" id="map-latest-caption">Depth-resolved monthly aggregate from Argo observations</span>
+        </div>
+        <div class="map-summary-card">
+          <span class="map-summary-label">Visual Read</span>
+          <strong class="map-summary-value" id="map-range-value">Float + Region</strong>
+          <span class="map-summary-meta" id="map-range-caption">Click or hover a float for profile metadata, or a boundary for local depth aggregates</span>
+        </div>
+      </div>
+
+      <div class="map-body">
+        <div class="map-container">
+          <div class="map-backdrop-glow" aria-hidden="true"></div>
+          <div id="map-plot" class="map-plot"></div>
+          <div class="map-overlay map-overlay-legend">
+            <div class="map-overlay-title">How To Read</div>
+            <div class="map-overlay-row"><span class="map-swatch map-swatch-gradient"></span><span id="map-legend-scale">Colored dots are real recent Argo float positions</span></div>
+            <div class="map-overlay-row"><span class="map-swatch map-swatch-outline"></span><span>Offshore rings mark the monitored aggregate regions</span></div>
+            <div class="map-overlay-row"><span class="map-swatch map-swatch-point"></span><span>Thin trails show recent float movement for selected profiles</span></div>
+          </div>
+          <div class="map-overlay map-overlay-focus" id="map-hover-panel">
+            <div class="map-overlay-kicker">Region Focus</div>
+            <div class="map-overlay-region" id="map-hover-region">Hover over a sea</div>
+            <div class="map-overlay-value" id="map-hover-value">--</div>
+            <div class="map-overlay-meta" id="map-hover-meta">Move across the overlay to inspect variable values by depth zone.</div>
+          </div>
+          <div class="map-loading" id="map-loading">
+            <div class="map-spinner"></div>
+            <span>Loading ocean data...</span>
+          </div>
+        </div>
+
+        <div class="map-info-panel">
+          <div class="info-variable-label" id="info-var-label">Temperature</div>
+          <div class="map-spotlight-card" id="map-spotlight-card">
+            <div class="map-spotlight-kicker">Spotlight</div>
+            <div class="map-spotlight-title" id="spotlight-region">Arabian Sea</div>
+            <div class="map-spotlight-value" id="spotlight-value">--</div>
+            <div class="map-spotlight-meta" id="spotlight-meta">The sidebar will pin the strongest signal in the selected layer.</div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-header"><span class="info-dot" style="background:#0EA5E9"></span>Arabian Sea</div>
+            <div class="info-rows" id="info-rows-arabian">
+              <div class="info-row"><span>Surface</span><span class="info-val" id="ar-surface">--</span></div>
+              <div class="info-row"><span>Epipelagic</span><span class="info-val" id="ar-epi">--</span></div>
+              <div class="info-row"><span>Mesopelagic</span><span class="info-val" id="ar-meso">--</span></div>
+              <div class="info-row"><span>Bathypelagic</span><span class="info-val" id="ar-bathy">--</span></div>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-header"><span class="info-dot" style="background:#10B981"></span>Bay of Bengal</div>
+            <div class="info-rows" id="info-rows-bob">
+              <div class="info-row"><span>Surface</span><span class="info-val" id="bob-surface">--</span></div>
+              <div class="info-row"><span>Epipelagic</span><span class="info-val" id="bob-epi">--</span></div>
+              <div class="info-row"><span>Mesopelagic</span><span class="info-val" id="bob-meso">--</span></div>
+              <div class="info-row"><span>Bathypelagic</span><span class="info-val" id="bob-bathy">--</span></div>
+            </div>
+          </div>
+          <div class="info-hint">Switch variables or hover the map to inspect each region more closely.</div>
+        </div>
+      </div>
+
+      <div class="map-footer">Source: Argo Float Program (ERDDAP) · Monthly aggregates · 4 depth zones</div>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

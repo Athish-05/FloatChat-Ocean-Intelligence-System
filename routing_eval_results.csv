@@ -1,0 +1,15 @@
+question,expected,predicted,correct
+What was the surface temperature of Arabian Sea in June 2023?,SQL_ONLY,SQL_ONLY,True
+Show the salinity trend of Bay of Bengal across all months of 202,SQL_ONLY,SQL_ONLY,True
+What is the highest dissolved oxygen recorded in the Arabian Sea?,SQL_ONLY,SQL_ONLY,True
+What is the average temperature in Bay of Bengal?,SQL_ONLY,SQL_ONLY,True
+What do Indian mackerel eat?,VECTOR_ONLY,VECTOR_ONLY,True
+Explain the life cycle of tiger prawns,VECTOR_ONLY,VECTOR_ONLY,True
+What is the difference between a thermocline and a halocline?,VECTOR_ONLY,VECTOR_ONLY,True
+How does upwelling affect fish aggregation in the Arabian Sea?,VECTOR_ONLY,VECTOR_ONLY,True
+Is the current salinity in the Arabian Sea suitable for tiger pra,HYBRID,HYBRID,True
+Where should I fish for yellowfin tuna in June?,HYBRID,HYBRID,True
+What are ideal conditions for sardine fishing right now?,HYBRID,HYBRID,True
+What will the Arabian Sea surface temperature be in August 2026?,PREDICTION,PREDICTION,True
+Predict the Bay of Bengal salinity for December 2026,PREDICTION,PREDICTION,True
+What will the chlorophyll be in August 2026?,PREDICTION,PREDICTION,True

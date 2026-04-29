@@ -1,0 +1,11 @@
+query,keyword,dense_hit@5,hybrid_hit@5,improved
+What does Rastrelliger kanagurta eat?,kanagurta,True,True,False
+Katsuwonus pelamis habitat depth range,pelamis,True,True,False
+Penaeus monodon life cycle stages,monodon,False,False,False
+Sardinella longiceps upwelling distribution,longiceps,True,True,False
+thermocline depth Arabian Sea OMZ,thermocline,True,True,False
+Scomberomorus commerson fishing season gear,commerson,True,True,False
+Thunnus albacares oxygen minimum zone,albacares,True,True,False
+hilsa Tenualosa ilisha spawning migration,ilisha,False,False,False
+upwelling chlorophyll phytoplankton bloom,upwelling,True,True,False
+Indian squid Uroteuthis duvaucelii prey,duvaucelii,True,True,False

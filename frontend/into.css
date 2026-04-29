@@ -1,0 +1,213 @@
+:root {
+  --bg-deep: #020617;
+  --bg-mid: #06152a;
+  --cyan-soft: #9beeff;
+  --text-secondary: #94a3b8;
+  --wave-1: #0f2f4f;
+  --wave-2: #174a7a;
+  --wave-3: #1f6aa5;
+  --wave-4: rgba(56, 189, 248, 0.44);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body.into-page {
+  overflow: hidden;
+  font-family: "DM Sans", sans-serif;
+  color: #e2f4ff;
+  background: radial-gradient(circle at 50% 42%, rgba(10, 37, 64, 0.95) 0%, var(--bg-deep) 54%, #020510 100%);
+}
+
+.into-frame {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(126, 240, 255, 0.4) 0 1px, transparent 2px),
+    radial-gradient(circle at 73% 32%, rgba(126, 240, 255, 0.35) 0 1px, transparent 2px),
+    radial-gradient(circle at 60% 58%, rgba(126, 240, 255, 0.3) 0 1px, transparent 2px),
+    radial-gradient(circle at 32% 72%, rgba(126, 240, 255, 0.26) 0 1px, transparent 2px),
+    radial-gradient(circle at 85% 68%, rgba(126, 240, 255, 0.3) 0 1px, transparent 2px),
+    radial-gradient(circle at 42% 40%, rgba(126, 240, 255, 0.24) 0 1px, transparent 2px),
+    radial-gradient(circle at 10% 55%, rgba(126, 240, 255, 0.22) 0 1px, transparent 2px),
+    radial-gradient(circle at 92% 47%, rgba(126, 240, 255, 0.22) 0 1px, transparent 2px);
+  filter: blur(0.15px);
+}
+
+.into-content {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.into-title {
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--cyan-soft);
+  text-shadow: 0 0 38px rgba(34, 211, 238, 0.2);
+  min-height: 1.2em;
+}
+
+.into-title::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 7px;
+  vertical-align: -0.05em;
+  background: rgba(155, 238, 255, 0.86);
+  animation: blink 0.9s step-end infinite;
+}
+
+.into-title.typed::after {
+  animation: none;
+  opacity: 0;
+}
+
+.into-subtitle {
+  margin-top: 16px;
+  font-size: clamp(1.05rem, 2.1vw, 2rem);
+  font-weight: 300;
+  color: var(--text-secondary);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.into-subtitle.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wave-zone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100vw;
+  height: 36vh;
+  min-height: 230px;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.wave-zone-top {
+  top: 0;
+  transform: rotate(180deg);
+}
+
+.wave-zone-bottom {
+  bottom: 0;
+}
+
+.wave {
+  position: absolute;
+  bottom: -10%;
+  left: -30%;
+  width: 160%;
+  height: 140%;
+  transform-origin: center bottom;
+}
+
+.wave-a {
+  opacity: 0.98;
+  animation: slide-right 24s linear infinite;
+}
+
+.wave-a path {
+  fill: var(--wave-1);
+}
+
+.wave-b {
+  bottom: -12%;
+  opacity: 0.9;
+  animation: slide-left 18s linear infinite;
+}
+
+.wave-b path {
+  fill: var(--wave-2);
+}
+
+.wave-c {
+  bottom: -18%;
+  opacity: 0.82;
+  animation: slide-right 14s linear infinite;
+}
+
+.wave-c path {
+  fill: var(--wave-3);
+}
+
+.wave-d {
+  bottom: -24%;
+  opacity: 0.72;
+  filter: blur(0.4px);
+  animation: slide-left 10.5s linear infinite;
+}
+
+.wave-d path {
+  fill: var(--wave-4);
+}
+
+@keyframes slide-right {
+  from {
+    transform: translateX(-8%);
+  }
+  to {
+    transform: translateX(8%);
+  }
+}
+
+@keyframes slide-left {
+  from {
+    transform: translateX(8%);
+  }
+  to {
+    transform: translateX(-8%);
+  }
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  50.01%, 100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .wave-zone {
+    height: 31vh;
+    min-height: 190px;
+  }
+}

@@ -1,0 +1,43 @@
+# Core web apps / API
+fastapi
+uvicorn[standard]
+pydantic
+streamlit
+requests
+
+# LLM / retrieval / embeddings
+groq
+pinecone
+rank-bm25
+sentence-transformers
+
+# LangChain integrations
+langchain
+langchain-community
+langchain-core
+langchain-huggingface
+langchain-chroma
+chromadb
+
+# SQL / environment
+sqlalchemy
+psycopg2-binary
+python-dotenv
+
+# Data science / ML
+pandas
+numpy
+scikit-learn
+scipy
+python-dateutil
+
+# Visualization
+plotly
+matplotlib
+
+# Argo / ocean data ingestion
+argopy
+erddapy
+netCDF4
+xarray
+h5netcdf

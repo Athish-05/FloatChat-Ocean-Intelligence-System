@@ -1,0 +1,11 @@
+category,score,hits,misses,has_chart
+SQL — point query,1.0,2/2,0,False
+SQL — aggregate query,1.0,3/3,0,False
+SQL — current conditions,1.0,2/2,0,False
+Vector — biology factual,1.0,2/2,0,False
+Vector — concept definition,1.0,3/3,0,False
+Hybrid — data + biology,1.0,2/2,0,False
+Prediction — ML forecast with conformal,1.0,2/2,0,False
+Prediction — climatology,1.0,2/2,0,False
+Edge — before coverage,1.0,2/2,0,False
+SQL — trend with chart,0.0,0/1,0,True

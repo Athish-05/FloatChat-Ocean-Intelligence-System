@@ -1,0 +1,17 @@
+Model,Region,Depth,Variable,N_calib,Target_cov,CV_cov,Test_cov,MAE,RMSE,Q_hat,Width
+arabian_sea_bathypelagic_salinity,Arabian Sea,Bathypelagic,salinity,56,90%,92.9%,100.0%,0.011,0.0134,0.0255,0.051
+arabian_sea_bathypelagic_temp,Arabian Sea,Bathypelagic,temp,56,90%,92.9%,66.7%,0.1235,0.1414,0.2076,0.4151
+arabian_sea_epipelagic_salinity,Arabian Sea,Epipelagic,salinity,56,90%,92.9%,100.0%,0.0466,0.0594,0.1863,0.3726
+arabian_sea_epipelagic_temp,Arabian Sea,Epipelagic,temp,56,90%,92.9%,100.0%,0.1263,0.147,0.6806,1.3612
+arabian_sea_mesopelagic_salinity,Arabian Sea,Mesopelagic,salinity,56,90%,92.9%,100.0%,0.0481,0.0562,0.112,0.224
+arabian_sea_mesopelagic_temp,Arabian Sea,Mesopelagic,temp,56,90%,92.9%,100.0%,0.1683,0.1994,0.4723,0.9446
+arabian_sea_surface_salinity,Arabian Sea,Surface,salinity,56,90%,92.9%,100.0%,0.0891,0.1278,0.3712,0.7424
+arabian_sea_surface_temp,Arabian Sea,Surface,temp,56,90%,92.9%,100.0%,0.2378,0.3134,1.1854,2.3707
+bay_of_bengal_bathypelagic_salinity,Bay of Bengal,Bathypelagic,salinity,55,90%,92.7%,100.0%,0.0046,0.0057,0.0279,0.0558
+bay_of_bengal_bathypelagic_temp,Bay of Bengal,Bathypelagic,temp,55,90%,92.7%,100.0%,0.0365,0.0456,0.1744,0.3487
+bay_of_bengal_epipelagic_salinity,Bay of Bengal,Epipelagic,salinity,55,90%,92.7%,100.0%,0.0624,0.0669,0.112,0.2239
+bay_of_bengal_epipelagic_temp,Bay of Bengal,Epipelagic,temp,55,90%,92.7%,100.0%,0.3612,0.3705,0.8052,1.6104
+bay_of_bengal_mesopelagic_salinity,Bay of Bengal,Mesopelagic,salinity,55,90%,92.7%,100.0%,0.0034,0.0051,0.0282,0.0564
+bay_of_bengal_mesopelagic_temp,Bay of Bengal,Mesopelagic,temp,55,90%,92.7%,83.3%,0.147,0.2007,0.2752,0.5504
+bay_of_bengal_surface_salinity,Bay of Bengal,Surface,salinity,55,90%,92.7%,83.3%,0.2483,0.326,0.4133,0.8265
+bay_of_bengal_surface_temp,Bay of Bengal,Surface,temp,55,90%,92.7%,100.0%,0.2966,0.3949,0.7862,1.5725
