@@ -187,7 +187,3 @@ Each trained conformal bundle (`data/models/<region>_<depth>_<variable>_conforma
 - BGC variables (oxygen, chlorophyll) have fewer float observations; ML forecasting is currently limited to temperature and salinity.
 
 ---
-
-##  Licence
-
-MIT
